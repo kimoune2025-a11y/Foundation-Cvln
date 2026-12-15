@@ -1,8 +1,8 @@
 # STATUS — CVLN Ecosystem Reconciliation
 
 - **Mission :** CVLN-GOV-RECON-001 (mandat v0.1.0, DRAFT)
-- **Dernière mise à jour :** 2026-11-05 (registre des lacunes technologiques, [10](10-technology-gap-register.md), EV-P6-29 ; R-30 émission FREK-ID en 503, R-31 sauvegardes FREKCORE inactives)
-- **Statut global : en cours — Phase 6 (exécution) : Command Center et Agent Factory déployés sur Render ; Foundation non déployée (blueprint prêt) ; X-21 en échec (Agent Factory endormie)** (voir [09](09-integration-matrix.md))
+- **Dernière mise à jour :** 2026-12-15 (matrice [09](09-integration-matrix.md) mise à jour sur journaux Render : X-01 opérationnel, X-25 à X-28, EV-P6-30, EV-P6-31 ; R-32 exécution autonome bloquée, R-33 dépendance à l’offre gratuite). Précédente : 2026-11-05 (registre des lacunes technologiques, [10](10-technology-gap-register.md), EV-P6-29 ; R-30, R-31)
+- **Statut global : en cours — Phase 6 (exécution) : 10 services du groupe en ligne sur Render, dont Foundation ; liaisons opérationnelles X-01 (registre), X-25 (pilotage), X-26 (comptabilité FMS), X-27 (relais d’alertes) ; X-28 (CVL Brain) en échec, 503, R-32 ; 9 services sur 10 en offre gratuite, R-33** (voir [09](09-integration-matrix.md))
 
 ## 1. Avancement par phase
 
@@ -14,7 +14,7 @@
 | 3 — Contradictions | **Ouverte : C-04** (C-20 à C-23 tranchées : DEC-0011 à DEC-0014) ; risques R-20 (critique) et R-21 | [05](05-contradictions.md), [04](04-evidence-ledger.md) | Résolution = arbitrage |
 | 4 — Arbitrage | **Tranché par défaut** (DEC-0007) — 13 arbitrages sur la base du mandat | [06](06-decision-log.md) §5 | Restent C-04 et le statut juridique (pièces nécessaires) |
 | 5 — Architecture cible | **Proposé** (non validé) | [07](07-target-architecture.md), [08](08-execution-roadmap.md) | Dépend de la Phase 4 |
-| 6 — Exécution contrôlée | **En cours** — correctifs et hub de pilotage fusionnés ; liaisons Command Center ↔ Foundation (X-01 à X-08, dont synchronisation automatique et vue Architecture) fusionnées et testées de bout en bout (EV-P6-14, EV-P6-16) | [08](08-execution-roadmap.md), [09](09-integration-matrix.md) | Déploiement non réalisé ; composants IA sans code |
+| 6 — Exécution contrôlée | **En cours** — liaisons Command Center ↔ Foundation fusionnées et testées (EV-P6-14, EV-P6-16) ; en production au 2026-12-15 : X-01, X-25, X-26, X-27 opérationnelles (EV-P6-30) | [08](08-execution-roadmap.md), [09](09-integration-matrix.md) | CVL Brain sans moteur autonome (R-32) ; offre gratuite (R-33) ; prospects X-02 non vérifiés |
 
 ## 2. Branches
 
@@ -37,7 +37,8 @@ Branches restantes, toutes contenues dans `main` (aucun travail non intégré) :
 |---|---|---|
 | ~~Rotation des identifiants et du secret JWT ; dépôt privé~~ — dépôt privé vérifié, rotation déclarée faite (EV-P6-11) | Laurent CŒURVOLAN | R-13 (réduit) |
 | ~~Déploiement de Foundation~~ — `cvln-foundation` en ligne sur Render (Next.js 15.5.28 depuis le 2026-10-23, EV-P6-28) | Laurent CŒURVOLAN | X-21 |
-| Agent Factory sur l’offre gratuite : endormie après 15 min, X-21 échoue (EV-P6-26) | Laurent CŒURVOLAN (offre Render) | X-21 fiable |
+| **R-33** : 9 services sur 10 sur l’offre gratuite (EV-P6-31) : endormis après 15 min, X-21 échoue, X-01 réussit au second essai | Laurent CŒURVOLAN (offre Render) | X-01, X-21, X-25 à X-28 fiables |
+| **R-32** : CVL Brain en mode `embedded`, `POST /api/brain/briefing` en 503 `autonomous_capacity_unavailable` (X-28) | Laurent CŒURVOLAN (choix `sovereign-node` ou `controlled-endpoint`) | Livrables des cycles autonomes |
 | Jeton partagé `CONTACT_ADMIN_TOKEN` / `FOUNDATION_CONTACT_TOKEN`, à poser hors Git | Laurent CŒURVOLAN | Import des prospects en production |
 | Protection de `main` (2 dépôts) | Laurent CŒURVOLAN | R-01 |
 | Couche IA : Agent Factory et Laurent.ia ont du code et des API (EV-P6-20) ; Intelligence OS = spécification ; raccordement au registre sur décision (HIST-01, C-20, C-22) | Laurent CŒURVOLAN | Raccordement de la couche IA |
@@ -53,6 +54,8 @@ Branches restantes, toutes contenues dans `main` (aucun travail non intégré) :
 **Audit routes / API / sécurité du 2026-10-20** ([rapport](audits/2026-10-20-api-security-audit.md)) : 12 correctifs sur 8 dépôts, branche `claude/stoic-babbage-2eimmr` de chacun, non fusionnés (DEC-0015) ; risques proposés R-22 à R-26, à reporter dans 05 avec régénération de `backend/data/` de Command Center. **Exception à DEC-0015 (2026-10-25)** : le propriétaire a demandé de fusionner sans GitHub Actions (« fais sans github actions ») pendant le blocage de facturation du compte `cultureconnectorg` ; chaque dépôt concerné n’est fusionné qu’après exécution locale de tous ses jobs de CI sur le commit exact, journaux consignés dans le rapport d’audit. DEC-0018 : autorité canonique, orientation et certification externe séparées.
 
 ## 4. Prochaine action autorisée
+
+0. **[Claude]** Après fusion de la mise à jour du 2026-12-15 (05 modifié : R-32, R-33), régénérer `backend/data/` de Command Center (`python scripts/build_data.py`), sinon la CI `foundation-integration` échoue. **[Propriétaire]** Arbitrer R-32 (moteur de CVL Brain) et R-33 (offre Render). Vérifier dans les journaux : X-02 (prospects), X-21, X-24 et l’état de R-30.
 
 1. **[Propriétaire]** Render → New → **Blueprint** → `kimoune2025-a11y/Foundation-Cvln` (fichier `render.yaml`) : crée `cvln-foundation`. Puis Command Center → Environment : `FOUNDATION_API_URL = https://<url de Foundation>/api`. Dans Command Center : Admin → Connexions Foundation → « Contrôler les connexions ». Prospects : poser `MONGO_URL` et `CONTACT_ADMIN_TOKEN` (Foundation) = `FOUNDATION_CONTACT_TOKEN` (Command Center).
 2. **[Propriétaire]** Passer Foundation et Agent Factory sur une offre Render toujours éveillée : sans elle, aucune liaison entre services ni aucun cycle autonome ne tient (EV-P6-27). Charte d’autonomie validée comme cadre (DEC-0017) : SHADOW et simulation maintenus jusqu’à validation des preuves de fonctionnement, des contrôles de permission, de la traçabilité et du mécanisme d’arrêt ; production agent par agent sur son approbation.
