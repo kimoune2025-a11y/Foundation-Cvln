@@ -17,3 +17,5 @@ jobs:
           node-version: 22
       - name: Check canonical registry integrity
         run: node scripts/registry-integrity.mjs
+      - name: Check portable static registry export
+        run: node --test scripts/registry-static-export.test.mjs
