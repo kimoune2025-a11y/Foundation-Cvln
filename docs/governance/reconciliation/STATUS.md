@@ -4,6 +4,10 @@
 - **Dernière mise à jour :** 2026-10-26 (FREKCORE : secret CVL Brain et comptes du personnel configurés, application du personnel publiée sur `frekcore-staff.onrender.com` ; Academy redéployée ; DEC-0022)
 - **Statut global : en cours — Phase 6 (exécution) : Command Center et Agent Factory déployés sur Render ; Foundation non déployée (blueprint prêt) ; X-21 en échec (Agent Factory endormie)** (voir [09](09-integration-matrix.md))
 
+## Addendum — continuité du registre, 2026-12-18 (branche de revue)
+
+Lot 01 proposé dans [REGISTRY_STATIC_CONTINUITY.md](REGISTRY_STATIC_CONTINUITY.md) : export statique du contrat public du registre à partir de la seule source canonique, sans processus Next.js ni base de données. Le registre et sa baseline restent inchangés. Contrôles locaux sur les blobs de la base exacte : intégrité 32 entités / 41 relations, 5 tests réussis, lecture HTTP statique vérifiée. Aucune fusion, mise en production, configuration d'hébergeur ou activation de repli. Prochaine action proposée : qualification d'un consommateur en mode instantané explicite, distinct du contrôle live.
+
 ## 1. Avancement par phase
 
 | Phase | Statut | Livrables | Limite principale |
